@@ -1,13 +1,17 @@
-Build the RGBW Control App following the specifications in #[[file:docs/requirements.md]].
+Vibecoding Demo: RGBW Control App.
 
-Follow the {methodology} defined in the steering rules.
+This is where you choose stack and architecture.
 
-Key requirements:
-- Read and follow ALL specifications in docs/requirements.md
-- Adhere to the technology stack and constraints specified
-- Respect the "Out of Scope" section - do NOT implement excluded features
-- Follow the file generation order provided
-- Avoid common pitfalls listed in the requirements
-- Use the specified code style preferences
-
-Ask for the Shelly bulb IP address before testing any bulb integration.
+Do:
+- Fix the tech stack per the PRD:
+  - Backend: Java 25, Spring Boot 3.5.6, Maven 3.9+, HTTP calls to a local Shelly Duo GU10 RGBW bulb using Spring’s RestClient (no RestTemplate).
+  - Frontend: single‑page HTML5 + modern JavaScript (ES2024), Color Thief 2.4.0 for dominant colour, CSS Grid/Flexbox.
+  - Explicitly list “out of scope” items from the PRD (no DB, WebSockets, MQTT, Docker, frontend frameworks, build tools, complex colour science, etc.).
+- Sketch the architecture:
+  - Main backend pieces (controllers, services, records/DTOs, simple config).
+  - Main frontend pieces (HTML structure, JS modules, CSS layout).
+- Map core behaviours (camera preview, manual send, auto mode, offline/error handling, cross‑browser support) to:
+  - Backend endpoints/services,
+  - Frontend components,
+  - Test types (Playwright/browser vs unit/contract).
+- Outline the implementation sequence in broad strokes so `/speckit.tasks` can break it dow
